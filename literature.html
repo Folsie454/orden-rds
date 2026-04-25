@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Литература Ордена РДС</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Орден РДС</h1>
+        <p>Литературное наследие братства</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="rules.html">Правила ордена</a></li>
+            <li><a href="literature.html">Литература</a></li>
+            <li><a href="events.html">Мероприятия</a></li>
+            <li><a href="join.html">Вступить в орден</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="literature">
+            <h2>Литературный канон Ордена РДС</h2>
+            <p>Каждый член ордена обязан изучить произведения из утверждённого списка классики. Раз в квартал проводятся
+                литературные вечера для обсуждения прочитанного.</p>
+
+            <div class="pdf-links">
+                <div class="pdf-item">
+                    <h3>Основной список литературы</h3>
+                    <p>Классика мировой литературы</p>
+                    <a href="Основной-список-литературы-ордина-РДС.pdf" class="btn">Скачать PDF</a>
+                    <small>Версия: 2.1, обновлено: 15.03.2026</small>
+                </div>
+                <div class="pdf-item">
+                    <h3>Дополнительный список</h3>
+                    <p>Современные произведения, рекомендованные Советом Старейшин</p>
+                    <a href="Дополнительная-литература-для-каждого-участника-ордина.pdf" class="btn">Скачать PDF</a>
+                    <small>Версия: 1.3, обновлено: 01.04.2026</small>
+                </div>
+                <div class="pdf-item">
+                    <h3>Методические рекомендации</h3>
+                    <p>Как анализировать тексты и готовиться к литературным вечерам</p>
+                    <a href="Методические-рекомендации.pdf" class="btn">Скачать PDF</a>
+                    <small>Версия: 1.0, обновлено: 20.02.2026</small>
+                </div>
+            </div>
+
+            <h3>График литературных вечеров на 2026 год</h3>
+            <ul>
+                <li>20 марта — «Война и мир»: анализ философских идей</li>
+                <li>15 июня — Современная проза: новые тенденции</li>
+                <li>10 сентября — Поэзия Серебряного века</li>
+                <li>05 декабря — Подведение итогов года: любимые произведения членов ордена</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="current-year">2026</span> Орден РДС. Все права защищены.</p>
+            <p>Соблюдение конфиденциальности — обязанность каждого члена ордена.</p>
+        </div>
+    </footer>
+
+    <!-- Библиотеки -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.19/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfkit/0.13.0/pdfkit.standalone.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/blob-polyfill/4.0.20230120/blob.min.js"></script>
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        async function convertToPDF() {
+            const fileInput = document.getElementById('docxInput');
+            const statusDiv = document.getElementById('status');
+
+            if (!fileInput.files[0]) {
+                statusDiv.textContent = 'Пожалуйста, выберите файл .docx';
+                return;
+            }
+
+            const docxFile = fileInput.files[0];
+            statusDiv.textContent = 'Конвертация...';
+
+            try {
+                // Читаем файл как ArrayBuffer
+                const arrayBuffer = await fileInput.files[0].arrayBuffer();
+
+                // Конвертируем .docx в HTML через mammoth
+                const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+                const text = result.value;
+
+                // Создаём PDF через PDFKit
+                const doc = new PDFDocument();
+                doc.fontSize(12).text(text, {
+                    align: 'justify',
+                    paragraphGap: 10,
+                    maxWidth: 465
+                });
+
+                // Получаем PDF как Blob
+                const pdfBytes = await new Promise((resolve) => {
+                    const chunks = [];
+                    doc.on('data', chunks.push.bind(chunks));
+                    doc.on('end', () => resolve(new Uint8Array(Buffer.concat(chunks))));
+                    doc.end();
+                });
+
+                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+
+                // Создаём ссылку для скачивания
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = docxFile.name.replace('.docx', '.pdf');
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+
+                statusDiv.textContent = 'Готово! Файл скачан.';
+            } catch (error) {
+                console.error(error);
+                statusDiv.textContent = `Ошибка: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

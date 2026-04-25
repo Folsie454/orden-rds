@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Орден РДС</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Орден РДС</h1>
+        <p>Связь с братством</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="rules.html">Правила ордена</a></li>
+            <li><a href="literature.html">Литература</a></li>
+            <li><a href="events.html">Мероприятия</a></li>
+            <li><a href="join.html">Вступить в орден</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="contacts">
+            <h2>Контакты</h2>
+            <p>Для связи с Советом Старейшин используйте следующие каналы:</p>
+
+            <div class="contact-info">
+                <h3>Официальные каналы связи</h3>
+                <ul>
+                    <li><strong>Email:</strong> council@rds-order.org</li>
+                    <li><strong>Секретный чат (для членов ордена):</strong> доступен после авторизации в личном кабинете
+                    </li>
+                    <li><strong>Почтовый адрес:</strong> 247000, г. Гомель, ул. Гагарина, 55Б, Штаб РДС - высших чинов
+                    </li>
+                </ul>
+            </div>
+
+            <div class="meeting-info">
+                <h3>Личные встречи</h3>
+                <p>Приём у Главы Ордена и членов Совета Старейшин проводится:</p>
+                <ul>
+                    <li><strong>По предварительной записи:</strong> отправьте запрос через форму обратной связи</li>
+                    <li><strong>Дни приёма:</strong> вторник и среда, с 14:00 до 18:00</li>
+                    <li><strong>Место:</strong> Зал Совета, штаб‑квартира Ордена РДС</li>
+                </ul>
+                <p><em>Внимание: для посещения штаб‑квартиры требуется предварительное одобрение Главы Ордена.</em></p>
+            </div>
+
+            <div class="form-container">
+                <h3>Форма обратной связи</h3>
+                <p>Если ваш вопрос не требует срочного решения, заполните форму ниже. Ответ поступит в течение 3 рабочих
+                    дней.</p>
+                <form id="contact-form">
+                    <label for="contact-name">Ваше имя:</label><br>
+                    <input type="text" id="contact-name" name="contact-name" required><br><br>
+
+
+                    <label for="contact-email">Email для ответа:</label><br>
+                    <input type="email" id="contact-email" name="contact-email" required><br><br>
+
+                    <label for="subject">Тема обращения:</label><br>
+                    <select id="subject" name="subject" required>
+                        <option value="">Выберите тему</option>
+                        <option value="membership">Вопрос о вступлении</option>
+                        <option value="event">Участие в мероприятии</option>
+                        <option value="cooperation">Предложение о сотрудничестве</option>
+                        <option value="literature">Вопрос по литературе</option>
+                        <option value="other">Другое</option>
+                    </select><br><br>
+
+                    <label for="message">Текст сообщения:</label><br>
+                    <textarea id="message" name="message" rows="5" required></textarea><br><br>
+
+                    <button type="submit" class="btn">Отправить сообщение</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="current-year">2026</span> Орден РДС. Все права защищены.</p>
+            <p>Соблюдение конфиденциальности — обязанность каждого члена ордена.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Обработчик отправки формы обратной связи
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Ваше сообщение отправлено. Совет Старейшин рассмотрит его в ближайшее время.');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вступить в орден — Орден РДС</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Орден РДС</h1>
+        <p>Вступление в братство</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="rules.html">Правила ордена</a></li>
+            <li><a href="literature.html">Литература</a></li>
+            <li><a href="events.html">Мероприятия</a></li>
+            <li><a href="join.html">Вступить в орден</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="join">
+            <h2>Вступить в орден</h2>
+            <p>Чтобы стать членом Ордена РДС, заполните анкету ниже. После рассмотрения заявки с вами свяжется наставник
+                для проведения собеседования.</p>
+
+            <form id="membership-form">
+                <label for="name">Имя и фамилия:</label><br>
+                <input type="text" id="name" name="name" required><br><br>
+
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required><br><br>
+
+                <label for="age">Возраст:</label><br>
+                <input type="number" id="age" name="age" min="14" max="45" required><br><br>
+
+                <label for="motivation">Почему хотите вступить в орден:</label><br>
+                <textarea id="motivation" name="motivation" rows="4" required></textarea><br><br>
+
+                <label for="literary-experience">Литературный опыт (какие произведения из списка литературы вы уже
+                    прочитали):</label><br>
+                <textarea id="literary-experience" name="literary-experience" rows="3"></textarea><br><br>
+
+                <label for="musical-skill">Музыкальные навыки (на каком инструменте играете или хотите
+                    научиться):</label><br>
+                <textarea id="musical-skill" name="musical-skill" rows="2"></textarea><br><br>
+
+                <label>
+                    <input type="checkbox" id="confidentiality" name="confidentiality" required>
+                    Я обязуюсь соблюдать конфиденциальность и следовать правилам ордена
+                </label><br><br>
+
+                <button type="submit" class="btn">Отправить заявку</button>
+            </form>
+
+            <div class="requirements">
+                <h3>Требования к кандидатам</h3>
+                <ul>
+                    <li>Возраст: от 14 лет</li>
+                    <li>Готовность изучать литературное наследие ордена</li>
+                    <li>Уважение к традициям и правилам братства</li>
+                    <li>Готовность участвовать в мероприятиях ордена</li>
+                    <li>Соблюдение кодекса чести</li>
+                </ul>
+            </div>
+
+            <div class="process">
+                <h3>Процесс вступления</h3>
+                <ol>
+                    <li>Заполнение анкеты</li>
+                    <li>Рассмотрение заявки Советом Старейшин (7 рабочих дней)</li>
+                    <li>Собеседование с наставником</li>
+                    <li>Испытательный срок (1 месяц)</li>
+                    <li>Церемония посвящения</li>
+                </ol>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="current-year">2026</span> Орден РДС. Все права защищены.</p>
+            <p>Соблюдение конфиденциальности — обязанность каждого члена ордена.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Обработчик отправки формы
+        document.getElementById('membership-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            // Здесь будет отправка данных на сервер
+            alert('Ваша заявка отправлена! Совет Старейшин рассмотрит её в ближайшее время.');
+        });
+    </script>
+</body>
+
+</html>
